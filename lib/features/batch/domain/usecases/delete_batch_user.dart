@@ -1,28 +1,37 @@
-import 'package:either_dart/src/either.dart';
+
+// ignore: implementation_imports
+import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lost_n_found/core/error/failures.dart';
 import 'package:lost_n_found/core/usecases/app_usecase.dart';
+
+import 'package:lost_n_found/features/batch/data/repositories/batch_repository.dart';
 import 'package:lost_n_found/features/batch/domain/repositories/batch_repository.dart';
 
-class DeleteBatchUsecaseParams extends Equatable {
-  final String batch_Id;
+class DeleteBatchParams extends Equatable {
+  final String batchId;
 
-  const DeleteBatchUsecaseParams({required this.batch_Id});
-  
+  const DeleteBatchParams({required this.batchId});
+
   @override
-  List<Object?> get props => [batch_Id];
+  List<Object?> get props => [batchId];
 }
 
-class DeleteBatchUsecase 
-     implements UsecaseWithParms<bool, DeleteBatchUsecaseParams> {
+// Create Provider
+final deleteBatchUsecaseProvider = Provider<DeleteBatchUsecase>((ref) {
+  final batchRepository = ref.read(batchRepositoryProvider);
+  return DeleteBatchUsecase(batchRepository: batchRepository);
+});
+
+class DeleteBatchUsecase implements UsecaseWithParms<bool, DeleteBatchParams> {
   final IBatchRepository _batchRepository;
 
-  DeleteBatchUsecase(this._batchRepository);
+  DeleteBatchUsecase({required IBatchRepository batchRepository})
+    : _batchRepository = batchRepository;
 
   @override
-  Future<Either<Failure, bool>> call(DeleteBatchUsecaseParams params) {
-   
-  return _batchRepository.deleteBatch(params.batch_Id);
+  Future<Either<Failure, bool>> call(DeleteBatchParams params) {
+    return _batchRepository.deleteBatch(params.batchId);
   }
-  
-  }
+}

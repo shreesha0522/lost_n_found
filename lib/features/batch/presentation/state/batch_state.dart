@@ -17,7 +17,7 @@ class BatchState extends Equatable {
   BatchState copyWith({
     BatchStatus? status,
     List<BatchEntity>? batches,
-    String? errorMessage,
+    String? errorMessage, 
   }) {
     return BatchState(
       status: status ?? this.status,

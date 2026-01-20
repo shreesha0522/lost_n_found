@@ -7,7 +7,7 @@ import 'package:uuid/uuid.dart';
 
 part 'batch_hive_model.g.dart';
 
-@HiveType(typeId: HiveTableConstants.batchTypeId)
+@HiveType(typeId: HiveTableConstant.batchTypeId)
 class BatchHiveModel extends HiveObject {
   @HiveField(0)
   final String? batchId;
